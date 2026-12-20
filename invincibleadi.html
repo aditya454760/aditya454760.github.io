@@ -10,14 +10,14 @@ html{background:#04080e;color:#eff8ff}header{padding:0 6%;background:radial-grad
 #weave-link:focus-visible{outline:2px solid white;outline-offset:3px}
 #stage:has(.choices button:first-child[aria-pressed=false]) #weave-link{visibility:hidden}
 @media(max-width:850px){#stage{height:clamp(446px,calc(90vw + 56px),656px)}}
-</style>
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#plot path{stroke-dashoffset:0!important}#stage canvas{height:calc(100% - 92px)}a:hover,button:hover{transform:none}</style>
 <header id=top><nav><a class=logo href=#top aria-label=Home>AN<b>✦</b></a><a href=#work>Projects</a><a href=#research>Research</a><a href=#about>About</a><a class=pill href=#contact>Contact ↗</a></nav>
 <main><small><span class=signal></span>　IIIT Bhopal　 /　 CSE ’27</small><h1>Aditya <br>Narayan<b>.</b></h1><h4>Machine Learning <b>×</b> Quantum Computing</h4><p>I build ML monitoring tools, benchmark quantum classifiers and simulate quantum communication links.</p><div class=row><a class="pill primary" href=#work>Explore projects　↓</a><a href=https://github.com/aditya454760>GitHub ↗</a></div></main>
-<div id=stage><canvas aria-label="Rotatable 3D model. Use arrow keys to rotate." tabindex=0></canvas><div id=gates hidden><button>H</button> <button>X</button> <button>Z</button> <button>Reset</button><span id=prob></span></div><a id="weave-link" class="pill primary" href="./weave/?v=fields1" target="_blank" rel="noopener" aria-label="Explore the cinematic portfolio in a new tab">Explore <span aria-hidden="true">↗</span></a><div class=choices><button aria-pressed=true>01 / Knot</button><button aria-pressed=false>02 / Neural net</button><button aria-pressed=false>03 / Qubit</button></div><span class=hint id=hint>Drag to rotate · Click to pulse</span></div>
-<aside><a href=#work>↓　Scroll to explore</a><small>3D　/　Interactive models</small><button id=pause>Ⅱ Pause</button></aside></header>
+<div id=stage><canvas aria-label="Rotatable 3D braided knot. Use arrow keys to rotate." tabindex=0></canvas><a id="weave-link" class="pill primary" href="./weave/?v=threads3" target="_blank" rel="noopener" aria-label="Explore the cinematic portfolio in a new tab">Explore <span aria-hidden="true">↗</span></a><span class=hint id=hint>Drag to rotate · Click to pulse</span></div>
+<aside><a href=#work>↓　Scroll to explore</a><small>3D　/　Braided trefoil</small><button id=pause>Ⅱ Pause</button></aside></header>
 <section id=work><small>01　/　Research software</small><h2>Selected projects<b>.</b></h2>
 <article><div><small>JavaScript　/　Node.js</small><h3>ShiftLab Monitor</h3><p>Can a classifier still hit its target when some labels are missing? ShiftLab calculates the lowest and highest possible accuracy in your browser. I tested it on a replay of 1,008,259 predictions.</p><a href=https://github.com/aditya454760/shiftlab-monitor>View repository ↗</a></div>
-<figure><small>Accuracy range · example　/　100 predictions</small><output id=bounds></output><svg id=plot viewBox="0 0 350 178" role=img aria-label="Accuracy bounds narrow as labels arrive, assuming 80 percent of received labels are correct"><g fill="#aac1d1" font-family="monospace" font-size="10"><text x="0" y="12">100</text><text x="8" y="152">0</text><text x="30" y="170">0 labels</text><text x="264" y="170">100 labels</text></g><polygon id=area fill="#67ffda25"/><g stroke="#4b6378"><line x1="30" x2="330" y1="150" y2="150"/><line x1="30" x2="330" y1="31" y2="31" stroke-dasharray="4 4"/></g><path d="M30 10L330 38" pathLength="1" stroke="#aa90ff" stroke-width="2"/><path d="M30 150L330 38" pathLength="1" stroke="#60ffdd" stroke-width="2"/><line id=marker stroke="white" y1="10" y2="150"/></svg><button id=replay>▶ Replay labels</button> <i hidden style="display:none"><em id=band></em></i><br><label>Labels received · <span id=count></span><input id=labels type=range min=0 max=100 step=5 value=70></label><div id=result></div></figure></article>
+<figure><small>Accuracy range · example　/　100 predictions</small><output id=bounds></output><svg id=plot viewBox="0 0 350 178" role=img aria-label="Accuracy bounds narrow as labels arrive, assuming 80 percent of received labels are correct"><g fill="#aac1d1" font-family="monospace" font-size="10"><text x="0" y="12">100</text><text x="8" y="152">0</text><text x="30" y="170">0 labels</text><text x="264" y="170">100 labels</text></g><polygon id=area fill="#67ffda25"/><g stroke="#4b6378"><line x1="30" x2="330" y1="150" y2="150"/><line x1="30" x2="330" y1="31" y2="31" stroke-dasharray="4 4"/></g><path d="M30 10L330 38" pathLength="1" stroke="#aa90ff" stroke-width="2"/><path d="M30 150L330 38" pathLength="1" stroke="#60ffdd" stroke-width="2"/><line id=marker stroke="white" y1="10" y2="150"/></svg> <i hidden style="display:none"><em id=band></em></i><br><label>Labels received · <span id=count></span><input id=labels type=range min=0 max=100 step=5 value=70></label><div id=result></div></figure></article>
 <article><div><small>Python　/　PennyLane　/　Qiskit Aer</small><h3>qmlarena</h3><p>I ran four quantum classifiers and three classical baselines on identical data splits. Across four datasets and five seeds, neither approach won consistently.</p><a href=https://github.com/aditya454760/qmlarena>View repository ↗</a></div>
 <figure><small>140 evaluations　/　Best models</small><strong>−3.0 to +0.3 pp</strong>Quantum minus classical score<i><em style="margin-left:12.5%;width:82.5%"></em><span style="position:absolute;left:87.5%;top:-8px;height:32px;border-left:2px solid white"></span></i><div style="display:flex;justify-content:space-between"><span>−3.5</span><span>0　 +0.5</span></div><p>Range in percentage points. The white line marks a tie.</p></figure></article></section>
 <section id=research><small>02　/　First-author manuscripts · 2026</small><h2>Quantum research<b>.</b></h2>
@@ -27,68 +27,102 @@ html{background:#04080e;color:#eff8ff}header{padding:0 6%;background:radial-grad
 <footer id=contact><small>04　/　Get in touch</small><h2><a href=mailto:aditya454760@gmail.com>aditya454760@gmail.com ↗</a></h2><div class=row><a href=https://www.linkedin.com/in/aditya-narayan-910a5a292>LinkedIn ↗</a><a href=https://github.com/aditya454760>GitHub ↗</a><a href=#top>Back to top ↑</a></div></footer>
 <script>
 labels.oninput=()=>{let n=+labels.value,l=n*.8,h=l+100-n;count.textContent=n;bounds.textContent=l+'% – '+h+'%';band.style.marginLeft=l+'%';band.style.width=h-l+'%';result.textContent=l+' correct · '+(100-n)+' pending · 85% target '+(h<85?'out of reach':'still possible')};labels.oninput()
-let io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('show',e.isIntersecting)));document.querySelectorAll('article,details,section h2').forEach(el=>io.observe(el))
+document.querySelectorAll('article,details,section h2').forEach(el=>el.classList.add('show'))
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),tau=2*Math.PI,{sin,cos}=Math
-let W,H,S,t=0,yaw=0,pitch=-.22,mode=0,drag=null,last=0,pulse=-10,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,a=1,b=0,zoom=1
+let W,H,S,t=0,yaw=0,pitch=-.22,drag=null,last=0,pulse=-10,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,zoom=1
 const project=(x,y,z)=>{
 let u=x*cos(yaw)+z*sin(yaw),v=z*cos(yaw)-x*sin(yaw),d=v*cos(pitch)+y*sin(pitch),r=S*zoom/(1-d*.21)
-return [W/2+u*r,H/2+(y*cos(pitch)-v*sin(pitch))*r+(mode===2?24:0),d,r]}
+return [W/2+u*r,H/2+(y*cos(pitch)-v*sin(pitch))*r,d,r]}
 function dot(p,r,col,alpha=1){ctx.globalAlpha=alpha;ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0],p[1],r,0,tau);ctx.fill()}
 function line(ps,col,alpha=.5,width=1){ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();for(let p of ps)ctx.lineTo(p[0],p[1]);ctx.stroke()}
 const cyan='#52ffed',violet='#9863ff',blue='#48acff',white='#e0ffff'
 function light(p,r,col){for(let k of [6,3,1.6,1])dot(p,r*k,col,1/k**2);dot(p,r*.5,white)}
-function ring(fn,col,alpha){line(Array.from({length:161},(_,i)=>project(...fn(i*tau/160))),col,alpha)}
+const strands=21,segments=204
+const palette=['#44ffe1','#9efff3','#18b8aa','#53fff3','#baffff','#20dad4','#7bffff','#588aff','#ae9bff','#7662ff','#cfbaff','#9580ff','#777bff','#96c3ff','#2795ff','#5edaff','#1099ea','#96faff','#39d6ff','#41baff','#bafaff']
 function draw(){
-ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter'
-for(let i=0;i<160;i++)dot([W*(sin(i*78.4)*.49+.5),H*(cos(i*31.7)*.46+.5)],i%13?.65:1.35,blue,.45+.3*sin(t+i))
-const f=t-pulse
-if(!paused&&f<1){ctx.globalAlpha=1-f;ctx.strokeStyle=cyan;ctx.beginPath();ctx.arc(W/2,H/2,S*f*1.5,0,tau);ctx.stroke()}
-if(mode===0){
-for(let j=0;j<3;j++)ring(u=>[1.17*cos(u),.29*sin(u+j*1.4),1.17*sin(u)],blue,.17)
-let rows=[]
-for(let i=0;i<=240;i++){
-let u=tau*i/240,ang=2*u+.28,r=.65+.255*cos(3*u),z=.39*sin(3*u),row=[]
-for(let j=0;j<28;j++){
-let v=tau*j/28+u*3+t*.47,rad=.163+.024*sin(7*u-t*2)+(!paused&&f<1?.1*sin(f*3.14):0),q=r+rad*cos(v)
-let p=project(q*cos(ang),q*sin(ang),z+rad*sin(v)),color=sin(u*2+t*.42)>.25?cyan:sin(u*2+t*.42)<-.25?violet:blue
-row.push(p);let depth=Math.max(.08,.56+p[2]*.66)
-if(i)line([rows[i-1][j],p],color,depth*.48,.8)
-if(i%3===0||j%5===0)dot(p,Math.max(.42,S*.004*depth),color,depth)
-if((i+240-Math.floor(t*36)%240)%60===0&&j%7===0)light(p,1.75,color)
+ctx.clearRect(0,0,W,H);ctx.lineCap='round'
+let pulseAge=t-pulse,rows=[],pieces=[]
+for(let i=0;i<=segments;i++){
+ let u=tau*i/segments,a=2*u+.34,r=.655+.25*cos(3*u),z=.42*sin(3*u)
+ let dr=-.75*sin(3*u),dx=dr*cos(a)-2*r*sin(a),dy=dr*sin(a)+2*r*cos(a),dz=1.26*cos(3*u)
+ let len=Math.hypot(dx,dy),norm=Math.hypot(len,dz),nx=dy/len,ny=-dx/len
+ let bx=dx/len*dz/norm,by=dy/len*dz/norm,bz=-len/norm
+ let row=[],wave=Math.pow(.5+.5*cos(3*u-6*t),20)
+ for(let j=0;j<strands;j++){
+ let angle=tau*j/strands+u*4-.36*t+.08*sin(9*u+j)
+ let radius=.151+.018*cos(3*angle+u*6)+.025*wave+(pulseAge<1?.045*sin(pulseAge*Math.PI):0)
+ let h=radius*cos(angle),k=radius*sin(angle)
+ let point=project(r*cos(a)+h*nx+k*bx,r*sin(a)+h*ny+k*by,z+k*bz)
+ row.push(point)
+ }
+ rows.push(row)
+ if(i)pieces.push([i,(rows[i-1][0][2]+row[0][2]+row[10][2]+rows[i-1][10][2])/4,wave])
 }
-if(i%4===0)line([...row,row[0]],blue,.27,.6);rows.push(row)
+pieces.sort((a,b)=>a[1]-b[1])
+for(let [i,d,wave] of pieces){
+ let a=rows[i-1],b=rows[i],width=Math.max(1,S*.012)
+ for(let j=0;j<strands;j++){
+ let front=Math.max(.05,Math.min(1,.49+3.2*(b[j][2]-d)+.22*d))
+ line([a[j],b[j]],'#041024',.93,width*1.95)
+ line([a[j],b[j]],palette[j],.24+.73*front,width)
+ if(front>.64)line([a[j],b[j]],white,.36*front,width*.24)
+ if(wave>.84&&j%4===0&&front>.57)light(b[j],width*.52,palette[j])
+ }
 }
-}else if(mode===1){
-let layers=[5,8,8,4,2].map((n,i)=>Array.from({length:n},(_,j)=>project((i-2)*.46,(j-(n-1)/2)*.205,.2*sin(j*3+i))))
-layers.forEach((l,i)=>l.forEach((p,j)=>{
-if(i)layers[i-1].forEach((q,k)=>{line([p,q],k%2?blue:violet,.3);let u=(t*.82)%5-i+1;if(u>=0&&u<=1&&(k+j)%3===0)light([q[0]+u*(p[0]-q[0]),q[1]+u*(p[1]-q[1])],1.6,cyan)})
-light(p,Math.max(2,p[3]*.022),i%2?violet:cyan)
-}))
-}else{
-for(let i=0;i<14;i++){let v=i*Math.PI/14;ring(u=>[sin(u)*cos(v)*.8,.8*cos(u),sin(u)*sin(v)*.8],blue,.28)}
-for(let j=-5;j<=5;j++){let v=j*.24;ring(u=>[cos(u)*cos(v)*.8,.8*sin(v),sin(u)*cos(v)*.8],j?blue:cyan,j?.33:.93)}
-let p=project(1.6*a*b,-.8*(a*a-b*b),0)
-line([project(0,0,0),p],cyan,1,3);light(p,5,cyan)
-ctx.font='14px monospace';ctx.fillStyle=white;ctx.globalAlpha=1
-for(let [v,label] of [[-.88,'|0⟩'],[.88,'|1⟩']]){let q=project(0,v,0);ctx.fillText(label,q[0]+8,q[1])}
+ctx.globalAlpha=1
 }
-ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function size(){let d=Math.min(2,devicePixelRatio);W=c.clientWidth;H=c.clientHeight;S=Math.min(W,H)*.409;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
 onresize=size;size()
-function loop(now){if(now-last>25){let dt=Math.min(.06,(now-last)/1000);last=now;if(!paused&&scrollY<innerHeight*1.6){t+=dt;if(!drag)yaw+=mode===1?.18*(sin(t)-sin(t-dt)):dt*[.19,0,.13][mode];zoom+=(1-zoom)*.15;draw()}}requestAnimationFrame(loop)}requestAnimationFrame(loop)
+function loop(now){if(now-last>25){let dt=Math.min(.06,(now-last)/1000);last=now;if(!paused&&scrollY<innerHeight*1.6){t+=dt;if(!drag)yaw+=dt*.21;zoom+=(1-zoom)*.15;draw()}}requestAnimationFrame(loop)}requestAnimationFrame(loop)
 c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)}
 c.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw()}}
 c.onlostpointercapture=()=>drag=null;c.onclick=()=>{pulse=t;if(paused)draw()}
 c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;pitch+=e.key==='ArrowUp'?-.2:e.key==='ArrowDown'?.2:0;draw()}}
-function statusText(){prob.textContent='P(0) '+Math.round(a*a*100)+'%   ·   P(1) '+Math.round(b*b*100)+'%'}
-document.querySelectorAll('#gates button').forEach((el,i)=>el.onclick=()=>{[a,b]=[[(a+b)/Math.SQRT2,(a-b)/Math.SQRT2],[b,a],[a,-b],[1,0]][i];statusText();draw()})
-document.querySelectorAll('.choices button').forEach((el,i,all)=>el.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===el));mode=i;pitch=-.22;yaw=i===1?-.38:0;zoom=paused?1:.45;gates.hidden=i!==2;statusText();hint.textContent=['Drag to rotate · Click to pulse','Illustrative forward pass · Drag to rotate','Apply a gate to change the state · Drag to rotate'][i];draw()})
+
+
+
 function state(){pause.textContent=paused?'▷ Play':'Ⅱ Pause'}state();pause.onclick=()=>{paused=!paused;zoom=1;pulse=-10;state();draw()}
 
 const update=labels.oninput
 labels.oninput=()=>{update();let x=30+labels.value*3;marker.setAttribute('x1',x);marker.setAttribute('x2',x);area.setAttribute('points','30,10 30,150 '+x+','+(150-labels.value*1.12)+' '+x+','+(10+labels.value*.28))}
 labels.oninput()
-replay.onclick=()=>{let start=performance.now();function step(now){labels.value=Math.min(100,5*Math.floor((now-start)/90));labels.oninput();if(+labels.value<100)requestAnimationFrame(step)}requestAnimationFrame(step)}
-addEventListener('click',e=>{if(paused)return;for(let j=0;j<14;j++){let s=document.createElement('span');s.className='spark';document.body.append(s);s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.animate([{transform:'scale(1)'},{transform:'translate('+sin(j*7)*52+'px,'+Math.cos(j*7)*52+'px) rotate(90deg) scale(0)',opacity:0}],{duration:430+j*13,easing:'ease-out'}).onfinish=()=>s.remove()}})
+
+
 </script></html>
