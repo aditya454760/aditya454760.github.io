@@ -6,10 +6,10 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .choices{display:grid;gap:12px}.choices button{text-align:left;padding:18px;border-radius:14px;border-left:3px solid var(--c);font-size:17px}.choices span{display:block;margin-top:7px;font:14px/1.45 Arial;color:#ccd2df}aside{align-self:center}aside button[aria-pressed=true]{color:var(--c);border-color:var(--c)}.contacts a{overflow-wrap:anywhere;max-width:100%}@media(max-width:760px){nav a{display:none}#stage:has(aside:not([hidden])){display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding-top:32svh}aside{margin:0}aside button{min-width:0}nav button{padding:9px}} aside{width:27%}.choices{gap:7px}.choices button{padding:12px 16px}.choices span{margin-top:4px;font-size:13px}@media(max-width:760px){aside{width:100%}#stage:has(aside:not([hidden])){padding-top:31svh}aside button{padding:10px 8px;overflow-wrap:anywhere}aside button span{line-height:1.35}#stage:has(.choices) aside{grid-template-columns:1fr 1fr}#stage:has(.choices) aside span{display:none}} 
 #stage:has(#menu:not([hidden])){padding:0;display:block}
-#menu{position:fixed;inset:0;display:block;width:auto;margin:0;pointer-events:none}
-#menu button{position:absolute;width:clamp(174px,21vw,320px);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:#10121bf5;color:var(--c);font-size:clamp(14px,1.25vw,21px);padding:18px}
+#menu{position:fixed;inset:0;align-self:stretch;height:100dvh;width:100vw;display:block;margin:0;pointer-events:none}
+#menu button{position:fixed;width:clamp(174px,21vw,320px);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:#10121bf5;color:var(--c);font-size:clamp(14px,1.25vw,21px);padding:18px}
 #menu button:nth-child(odd){left:6vw}#menu button:nth-child(even){right:6vw}
-#menu button:nth-child(-n+2){top:20%}#menu button:nth-child(n+3){bottom:20%}
+#menu button:nth-child(-n+2){top:18dvh}#menu button:nth-child(n+3){bottom:18dvh}
 #menu button span{line-height:1.45}nav,footer{z-index:2}
 @media(max-width:760px){#menu button{width:42vw;padding:11px;font-size:13px;min-height:61px}#menu button:nth-child(-n+2){top:15%}#menu button:nth-child(n+3){bottom:18%}#menu button span{display:none}}
 @media(max-height:560px){#menu button span{display:none}#menu button{padding:8px;min-height:0}#menu button:nth-child(-n+2){top:24%}#menu button:nth-child(n+3){bottom:24%}}
