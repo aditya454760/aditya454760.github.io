@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aditya Narayan — The Weave</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080911;color:#fff7ea;font:16px Arial,sans-serif;--ink:#ffc181}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}main{position:relative;pointer-events:none;min-height:100svh;display:flex;flex-direction:column;padding:0 5vw}button,a,input,select,summary{pointer-events:auto;cursor:pointer;color:inherit}button,select,a{border:1px solid #ffffff40;border-radius:28px;padding:12px 18px;background:#10121bd9;text-decoration:none;font:600 13px Arial;transition:.24s}button:hover,a:hover,button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);transform:translateY(-2px)}nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,footer{min-height:76px;border-bottom:1px solid #ffffff26;padding:12px 0}footer{border:0;border-top:1px solid #ffffff26}nav strong{margin-right:auto;font-size:27px;letter-spacing:-2px}b,small,output{color:var(--ink)}small,output,figcaption{font:12px/1.45 monospace;letter-spacing:1.2px;text-transform:uppercase}section{flex:1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:5vh 1vw}article{width:45%;max-width:660px}h1,h2{line-height:.92;letter-spacing:-.071em;margin:20px 0}h1{font-size:min(9vw,15vh)}h2{font-size:clamp(35px,4.9vw,80px);overflow-wrap:anywhere}h3{font-weight:500;font-size:clamp(17px,1.65vw,26px);letter-spacing:-.035em}p{line-height:1.6;color:#c2c7d3;max-width:48ch}.primary,.primary:hover{background:var(--ink);color:#10111a;border:0;padding:16px 23px}.row{margin-top:24px}.row button{font-size:12px}aside{display:grid;gap:12px;width:24%;align-self:flex-end}aside button{text-align:left;padding:16px 20px;border-radius:12px;border-left:3px solid var(--c);box-shadow:0 9px 32px #0006}aside button span{display:block;color:#b7bcca;font:11px monospace;margin-top:6px}input{accent-color:var(--ink);min-width:60px;flex:1}footer output{margin-right:auto}figure{margin:22px 0;padding:19px;background:#131826ca;border-radius:14px;border:1px solid #ffffff20}figcaption{color:#aebbd5}figure strong{display:block;font-size:clamp(24px,2.8vw,42px);letter-spacing:-.04em;margin:10px 0}i{display:block;background:#ffffff19;height:8px;border-radius:5px;margin:14px 0;position:relative}em{display:block;height:100%;background:linear-gradient(90deg,#9288e9,var(--ink));transform-origin:left;animation:grow .8s both;border-radius:5px}#trail{position:fixed;left:50%;bottom:18%;transform:translateX(-50%);width:min(600px,90%);text-align:center;text-shadow:0 2px 20px black;background:radial-gradient(ellipse,#040710de,transparent 75%);padding:18px}#trail h2{font-size:clamp(26px,3vw,46px);margin:12px}#trail p{margin:auto;color:white} #fps{font:11px monospace;color:#b5bfd1}section.flying{visibility:hidden}.show{animation:rise .45s both}button:disabled{opacity:.4} [hidden]{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:760px){main{padding:0 4vw}nav,footer{min-height:56px;gap:6px}button,a,select{padding:10px 12px;font-size:11px}section{display:block;padding:36svh 2vw 22px}article,aside{width:100%}aside{grid-template-columns:1fr 1fr;gap:7px;margin-top:15px}aside button{padding:12px;font-size:12px}aside button span{font-size:10px}h1{font-size:14vw;margin:12px 0}h1 br{display:none}h3,p{margin:10px 0}p{font-size:14px}.row{margin-top:16px;gap:8px}small,output{font-size:10px}#fps{display:none}footer{position:sticky;bottom:0;background:#080911ee}#trail{bottom:21%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><canvas id="scene" aria-label="Animated woven trefoil. Drag to turn, or select Explore the weave."></canvas>
+<main><nav><strong>AN<b>.</b></strong><button id="home">Home</button><button id="back">← Back</button><a href="mailto:aditya454760@gmail.com">Contact ↗</a></nav>
+<section id="stage"><article id="copy"></article><aside id="menu"></aside></section><div id="trail" hidden></div>
+<footer><output id="where"></output><input type="range" aria-label="Journey timeline" id="scrub" min="0" max="5000" value="0"><span id="fps"></span><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="pause">Pause</button><button id="next">Explore ↓</button></footer></main>
+<script>
+(()=>{
+'use strict'
+const $=x=>document.getElementById(x),c=$('scene'),g=c.getContext('2d'),{sin,cos,PI}=Math,T=PI*2,cl=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t,E=x=>{x=cl(x);return x*x*(3-2*x)},ramp=(x,l,h)=>E((x-l)/(h-l)),rand=i=>Math.abs(sin(i*37.77+5)*43758.54)%1
+const data=[
+['qmlarena','#c299ff','Quantum machine learning','Do quantum classifiers outperform strong classical alternatives?','I built a Python benchmark with PennyLane, Qiskit Aer and scikit-learn. Four quantum classifiers and three tuned classical models use identical data splits.','I repeated each comparison across four datasets and five seeds. Simulated noise and a no-entanglement control help separate different sources of variation.','140 evaluations','The best quantum models scored between 3.0 percentage points below and 0.3 above the strongest classical alternatives.','I found no consistent quantum advantage. The range crosses zero, so the choice of dataset matters when interpreting a win.','https://github.com/aditya454760/qmlarena',['4 quantum classifiers','3 classical baselines','Identical data splits','Noise controls','4 datasets','5 seeds','7 × 4 × 5 runs','−3.0 to +0.3 pp']],
+['ShiftLab Monitor','#64edbf','Machine learning reliability','Can a classifier still meet its target before all the labels arrive?','I built a browser app, a Node.js command-line tool and a JavaScript library that audit predictions locally.','Count confirmed correct predictions and divide by the full batch size for the lower bound. For the upper bound, also count every pending prediction as correct.','1,008,259 predictions','I tested the implementation on a replay with deliberately withheld labels. Try a smaller example below.','An accuracy target can be decided before the last label arrives. The tool also exports group metrics, JSON reports and samples for review.','https://github.com/aditya454760/shiftlab-monitor',['Labels arrive late','Local CSV analysis','C confirmed correct','U unresolved','Lower bound · C / N','Upper · (C + U) / N','1,008,259 predictions','Reproducible reports']],
+['Decoy-state QKD','#ff9463','First-author manuscript · 2026','How Much Key Do Attack Monitors Protect?','A Calibrated Simulation Study of Window-Statistic Detectors for Decoy-State QKD under Drift and Adaptive Blinding','I checked simulation outputs against published results from three communication systems. The study compared monitors under a shared 1% false-alarm target.','66 settings','Accounting for extra variation in photon counts reduced observed false alarms from 3.3% to 1.3–1.5%.','The adjustment brought the observed rate closer to the target. A. Narayan and Y. Sahu · Ready for submission.','',['Photon-count simulation','3 reference systems','Shared evaluation','1% false-alarm target','66 settings','3.3% before adjustment','1.3–1.5% after adjustment','Ready for submission']],
+['Entanglement QKD','#77caff','First-author manuscript · 2026','Physics-Grounded Multi-Metric Attack Monitoring for 100 km Entanglement-Based QKD','Fair Baselines, Operating Points and Arrival-Time Statistics','I compared a class-weighted support vector machine with gradient boosting and a compact convolutional network using simulated observations.','10,000 held-out windows','The support vector machine achieved 80.1% balanced accuracy at a 2.9% false-abort rate.','The alternatives performed comparably. A. Narayan, R. Mahabodhi, Y. Sahu, S. Jain and R. K. Pateriya · Revised manuscript.','https://doi.org/10.21203/rs.3.rs-10789136/v1',['100 km simulated link','Arrival-time statistics','3 model families','Held-out evaluation','10,000 windows','80.1% balanced accuracy','2.9% false-abort rate','Revised manuscript']]
+]
+let W,H,S,mobile,dpr,t=0,last=0,pos=0,goal=0,id=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,spin=0,drag=null,key='',seen=0,base=0,mode='full',knot,opening=paused?1:0
+const hue=()=>data[id][1],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
+function resize(){
+W=innerWidth;H=innerHeight;mobile=W<=760;S=Math.min(W,H);dpr=Math.min(devicePixelRatio,1.65,Math.sqrt(2100000/(W*H)));rescale()
+}
+function rescale(){if(!g)return;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+function path(ctx,ps,col,w,a){ctx.globalAlpha=cl(a);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.lineCap='round';ctx.beginPath();for(let p of ps)ctx.lineTo(p[0],p[1]);ctx.stroke()}
+function line(ps,col,w=1,a=1){path(g,ps,col,w,a)}
+function dot(x,y,r,col,a=1){g.globalAlpha=cl(a);g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,T);g.fill()}
+function light(x,y,r,col,a=1){for(let i of [6,3,1])dot(x,y,r*i,col,a/(i*i));dot(x,y,r*.42,'#fff',a)}
+// Rasterize the interlaced staple fibres once, in depth order.
+function weave(){
+let tex=document.createElement('canvas');tex.width=tex.height=1100
+let b=tex.getContext('2d');if(!b)return null
+let layers=Array.from({length:161},()=>[]),colors=['#2052c6','#f44e1f','#fbb32b','#058969','#9439a5','#1d48a8']
+for(let j=0;j<6;j++){
+let dye=rgb(colors[j])
+for(let k=0;k<108;k++){
+let v=k*2.4,rad=Math.sqrt(rand(k+310*j))*34,fly=k>98,prev
+for(let i=0;i<=500;i++){
+let u=i*T/500,h=2*u+j*T/6,tw=v+u*13
+let x=sin(u)+2*sin(2*u),y=cos(u)-2*cos(2*u),dx=cos(u)+4*cos(2*u),dy=-sin(u)+4*sin(2*u),l=Math.hypot(dx,dy)
+let n=rad+(fly?17*Math.pow(Math.max(0,sin(18*u+k)),4):0),f=cos(h)*55+n*cos(tw)+2*sin(122*u+k),z=sin(3*u)*121+sin(h)*55+n*sin(tw)
+let p=[550+139*x+f*dy/l,611+139*y-f*dx/l]
+if(prev){
+let lum=.77+.19*sin(h)+.14*sin(tw)+.16*rand(k+9)+.17*z/200-.25*Math.max(0,-sin(3*u))+.12*cos(u*2)
+let col='rgb('+dye.map(x=>Math.max(0,Math.min(255,Math.round(x*lum+rand(i+k)*15)))).join(',')+')'
+layers[Math.round(cl((z+230)/460)*160)].push([prev,p,col,fly])
+}prev=p
+}
+}}
+for(let layer of layers)for(let [a,p,col,f] of layer)path(b,[a,p],col,f?.95:3.5,f?.53:1)
+b.globalAlpha=1;return tex
+}
+
+function backdrop(x,y){
+let d=Math.floor(pos),q=E(pos-d),cols=['#47261d','#332335','#23334a','#15435a','#221e45','#171534']
+for(let i=0;i<2;i++){let h=g.createRadialGradient(x,y,0,x,y,Math.max(W,H)*.72);h.addColorStop(0,cols[Math.min(5,d+i)]);h.addColorStop(.76,'#070a12');h.addColorStop(1,'#03050a');g.fillStyle=h;g.globalAlpha=i?q:1;g.fillRect(0,0,W,H)}
+for(let i=0;i<160;i++){let z=rand(i+101),X=(rand(i)*W+pos*z*62+sin(t*.3+i)*8)%W,Y=(rand(i+480)*H+t*z*2)%H;dot(X,Y,z*1.5+.3,pos<1?'#ffd6a1':hue(),.14+.29*z)}
+}
+function yarn(x,y,s,angle,a){
+if(!knot||a<.001)return
+g.save();g.translate(x,y);g.rotate(angle);g.globalAlpha=a;g.drawImage(knot,-s/2,-s/2,s,s)
+g.restore()
+}
+function strands(x,y,s,u){
+let end=mobile?H*.37:H*.74
+for(let j=0;j<4;j++){
+let tx=mobile?W*(.16+.22*j):W*.895,ty=mobile?end:H*(.29+j*.141)
+if(!mobile){let btn=$('menu').children[j];if(btn&&!$('menu').hidden){let box=btn.getBoundingClientRect();tx=box.left;ty=box.top+box.height*.5}}
+let col=hue();col=data[j][1]
+for(let k=0;k<10;k++){
+let ps=[]
+for(let i=0;i<=48;i++){let v=i/48*u,ang=v*27+k*2.4+t*.5,off=Math.sqrt(k)*2
+ps.push([mix(x+s*.19*cos(j*1.6),tx,v)+sin(v*PI)*s*.19*sin(j)+off*cos(ang),mix(y+s*.17*sin(j*1.6),ty,v)+sin(v*PI)*s*.16*cos(j)+off*sin(ang)])}
+line(ps,k===0?'#060814':col,k===0?12:1.9,k===0?.9:.7)
+}
+}
+}
+function fibre(x,y,s,a,twist){
+if(a<=0)return
+g.save();g.translate(x,y);g.rotate(-.26+twist)
+for(let j=0;j<8;j++)for(let k=0;k<7;k++){
+let ps=[]
+for(let i=0;i<=60;i++){let u=i/60,v=u*9+j*T/8+t*.18,off=.055*cos(u*38+k)
+ps.push([(u-.5)*s*2.45,s*((.35+off)*sin(v)+.02*sin(k+u*64))])}
+line(ps,k===0?'#090815':k===5?'#e5deff':hue(),k===0?s*.10:k===5?.7:1.8,a*(k===0?.7:.48))
+}
+g.restore()
+}
+function helix(x,y,s,a,roll,bonds){
+if(a<=0)return
+let ps=[[],[]];g.save();g.translate(x,y);g.rotate(roll)
+for(let j=0;j<2;j++){
+for(let i=0;i<=96;i++){let v=i/96*T*3+j*PI+t*.44+spin,k=1/(1-.13*cos(v));ps[j].push([(i/96-.5)*s*2.1*k,.36*s*sin(v)*k,k])}
+let col=j?'#69ccff':hue();line(ps[j],col,s*.055,a*.17);line(ps[j],col,s*.016,a)
+for(let i=0;i<=96;i+=2){let p=ps[j][i];light(p[0],p[1],s*.019*p[2],col,a)}
+}
+for(let i=0;i<=96;i+=4){
+let p=ps[0][i],z=ps[1][i],k=cl(bonds*1.5-i/192)
+line([p,[mix(p[0],z[0],k),mix(p[1],z[1],k)]],'#daeeff',s*.009,a*.7)
+for(let n=1;n<5;n++)dot(mix(p[0],z[0],n/5*k),mix(p[1],z[1],n/5*k),s*.011,n%2?'#f5aa70':'#78dcac',a)
+}
+g.restore()
+}
+function sphere(x,y,r,col,a){
+let grad=g.createRadialGradient(x-r*.32,y-r*.38,0,x,y,r);grad.addColorStop(0,'#f6fcff');grad.addColorStop(.3,col);grad.addColorStop(1,'#0f1221');dot(x,y,r,grad,a)
+}
+function molecule(x,y,s,a,rot,zoom){
+if(a<=0)return
+let pts=[[-.62,-.1],[-.4,-.47],[0,-.45],[.23,-.05],[0,.34],[-.4,.28],[.65,-.02],[.82,.36],[.03,.75]]
+let ps=pts.map(([u,v])=>{u-=.23*zoom;v+=.05*zoom;return [x+s*(u*cos(rot)-v*sin(rot)),y+s*(u*sin(rot)+v*cos(rot))]})
+for(let [i,j] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[3,6],[6,7],[4,8]]){line([ps[i],ps[j]],'#7896ac',s*.052,a);line([ps[i],ps[j]],'#ddfaff',s*.012,a*.65)}
+ps.forEach((p,i)=>sphere(...p,s*.115,[hue(),'#6299d1','#da654c'][i%3],a))
+}
+function atom(x,y,s,a){
+if(a<=0)return
+g.save();g.translate(x,y);g.rotate(.38);g.globalCompositeOperation='lighter'
+let an=t*.2+spin,A=cos(an),B=sin(an)
+for(let i=0;i<(mode==='full'?1800:800);i++){
+let u=rand(i)*T,v=2*rand(i+88)-1,r=rand(i+800),l=r*Math.sqrt(1-v*v)*(.3+.7*Math.abs(v))
+dot((l*cos(u)*A+l*sin(u)*B)*s,v*r*s,.7+rand(i+31),v>0?hue():'#57bdff',a*(.55-.45*r))}
+g.restore()
+for(let i=0;i<48;i++){let u=i*2.4+t*.16,r=Math.sqrt(i/48)*s*.085;sphere(x+r*sin(u),y+r*cos(u),s*.019,i%2?hue():'#7fbcef',a)}
+}
+function draw(){
+if(!g)return
+let d=Math.min(4,Math.floor(pos)),q=pos-d,v=sin(PI*q),x=W*(mobile?.5:.715),y=H*(mobile?.255:.49),s=S*(mobile?.32:.292)
+if(pos<1)x=mix(x,W*(mobile?.5:.505),E(pos))
+if(d===1&&!mobile)x=mix(W*.505,x,E(q))
+let X=mix(x,W*.5,v),Y=mix(y,H*.44,v)
+backdrop(X,Y)
+if(d===0){
+let u=E(q),size=mix((mobile?Math.min(W*.86,H*.37):Math.min(W*.58,H*.86)),(mobile?Math.min(S*.57,H*.37):S*.57),u)
+if(mobile)size=Math.min(size,H*.37)
+let z=E(opening)
+if(u>0)strands(x,y,size,u)
+yarn(x+(1-z)*size*.19,y+(1-z)*size*.15,size*(1+2.4*(1-z)),spin+.10*sin(t*.42)-.42*(1-z)+u*.33,1)
+}else if(d===1){
+let f=ramp(q,0,.48)
+if(q<.5){
+strands(x,y,S*.57,1);yarn(x,y,mobile?Math.min(S*.57,H*.37):S*.57,spin+.10*sin(t*.42)+.33,1-f)
+let start=entry||[W*.8,H*.6]
+for(let i=0;i<34;i++){let ps=[];for(let j=0;j<=36;j++){let u=j/36,ang=u*22+i*2.4,r=(5+f*f*S*.5)*Math.sqrt(i/34);ps.push([mix(x,mix(start[0],X,f),u)+r*cos(ang),mix(y,mix(start[1],Y,f),u)+r*sin(ang)])}line(ps,hue(),1.5+f*10,1-ramp(q,.32,.5))}
+}
+fibre(X,Y,s*(1+2*(1-E(q))),ramp(q,.18,.55),v*.53)
+}else if(d===2){
+fibre(X,Y,s*(1+v),1-ramp(q,.12,.69),v*.9)
+helix(X,Y,s*(1+.52*v),ramp(q,.18,.65),v*.82,ramp(q,.23,.79))
+}else if(d===3){
+helix(X,Y,s*(1+4*ramp(q,0,.65)),1-ramp(q,.22,.60),-v*.36,1)
+molecule(X,Y,s*(.35+.65*E(q)),ramp(q,.28,.69),v*1.27,0)
+}else{
+let f=ramp(q,0,.6)
+molecule(X,Y,s*(1+3.4*f),1-ramp(q,.37,.7),v*.91,f)
+atom(X,Y,s*(.1+.9*E(q)),ramp(q,.4,.82))
+}
+if(d>0&&v>.1)for(let i=0;i<66;i++){let a=i*2.4,r=((rand(i)+q*1.7)%1)*S*.83;line([[X+r*cos(a),Y+r*sin(a)],[X+r*(1+.17*v)*cos(a),Y+r*(1+.17*v)*sin(a)]],hue(),.85,v*v*.34)}
+g.globalAlpha=1
+let shade=g.createLinearGradient(0,0,mobile?0:W,mobile?H:0)
+if(mobile){shade.addColorStop(0,'#08091100');shade.addColorStop(.39,'#08091120');shade.addColorStop(.51,'#080911f7');shade.addColorStop(1,'#080911')}
+else{shade.addColorStop(0,'#05070cf0');shade.addColorStop(.32,'#05070cd9');shade.addColorStop(.6,'#05070c00')}
+g.fillStyle=shade;g.globalAlpha=1-v*.65;g.fillRect(0,0,W,H);g.globalAlpha=1
+}
+
+let entry=null
+function go(n){
+goal=Math.max(0,Math.min(5,n));opening=1
+if(paused||!g)pos=goal
+update();draw()
+}
+function update(){
+let d=Math.min(4,Math.floor(pos)),q=pos-d,s=Math.round(pos),travel=q>.055&&q<.945,ix=2*(d-1)+(q>.5?1:0),m=data[id]
+$('scrub').value=Math.round(pos*1000)
+let k=travel?'f'+d+':'+ix:s+':'+id
+if(k===key)return
+key=k
+$('where').textContent=s===0?'Aditya Narayan':s===1?'Selected work':m[0]+' / '+(s-1)+' of 4'
+$('back').disabled=pos===0
+$('next').textContent=travel?'Skip ↗':['Explore ↓','Continue ↗','Method ↗','Evidence ↗','Findings ↗','Replay ↻'][s]
+$('stage').classList.toggle('flying',travel)
+$('trail').hidden=!travel
+document.body.style.setProperty('--ink',d===0?'#ffb574':m[1])
+if(travel){
+$('trail').innerHTML=d===0?'<small>Aditya Narayan</small><h2>Research & software</h2>': '<small>'+m[0]+'</small><h2>'+m[9][ix]+'</h2><p>'+[m[3],m[4],m[6],m[7]][d-1]+'</p>'
+return
+}
+$('menu').hidden=s!==1
+let h=''
+if(s===0)h='<small>Research & engineering</small><h1>Aditya <br>Narayan<b>.</b></h1><h3>Machine Learning <b>×</b> Quantum Computing</h3><p>I build tools to evaluate machine learning models and study quantum communication.</p><div class=row><button id="open" class="primary">Explore the weave　↗</button><a href="https://github.com/aditya454760">GitHub ↗</a></div>'
+else if(s===1)h='<small>02 projects　/　02 manuscripts</small><h2>Choose a<br>thread<b>.</b></h2><p>Follow a question from the first experiment to the results.</p>'
+else {
+h='<small>'+m[2]+'</small><h2>'+[m[0],'The method',m[5],'Findings'][s-2]+'<b>.</b></h2><p>'+[m[3],m[4],m[6],m[7]][s-2]+'</p>'
+if(s===2)h+='<p>'+[ 'Python · PennyLane · Qiskit Aer · scikit-learn','JavaScript · Node.js · CSV · JSON','A. Narayan and Y. Sahu · Ready for submission','A. Narayan, R. Mahabodhi, Y. Sahu, S. Jain and R. K. Pateriya · Revised manuscript'][id]+'</p>'
+if(s===3)h+='<figure><figcaption>Experiment</figcaption><strong>'+['7 × 4 × 5','C / N ≤ accuracy ≤ (C + U) / N','3 reference systems','3 model families'][id]+'</strong>'+['Models × datasets × seeds','C correct · U unresolved · N total','Shared 1% false-alarm target','SVM · Gradient boosting · CNN'][id]+'</figure>'
+if(s===4)h+='<figure>'+[
+'<figcaption>Quantum minus classical · percentage points</figcaption><strong>−3.0 to +0.3</strong><i><em style="margin-left:12.5%;width:82.5%"></em><span style="position:absolute;left:87.5%;top:-6px;height:20px;border-left:2px solid white"></span></i>Range of best scores · white tick marks zero',
+'<figcaption>Example · 100 predictions · 80% correct among known labels</figcaption><strong id="score"></strong><i><em id="band"></em></i><label>Labels received <span id="count"></span><input id="labels" style="width:100%" type="range" min="0" max="100" step="5" value="70"></label><p id="decision"></p>',
+'<figcaption>False alarms · 0–4% scale</figcaption><p>Before · 3.3%</p><i><em style="width:82.5%"></em></i>After · 1.3–1.5%<i><em style="width:37.5%"></em></i>',
+'<figcaption>Held-out evaluation · 0–100%</figcaption><p>Balanced accuracy · 80.1%</p><i><em style="width:80.1%"></em></i>False-abort rate · 2.9%<i><em style="width:2.9%"></em></i>'][id]+'</figure>'
+h+='<div class=row>'+(s<5?'<button class=primary id="open">'+['Explore method','View evidence','Read findings'][s-2]+' ↗</button>':'<button class=primary id="work">All work ↗</button>')+(m[8]?'<a target="_blank" rel="noopener" href="'+m[8]+'">'+(id===3?'Earlier preprint':'GitHub')+' ↗</a>':'')+'</div>'
+}
+$('copy').innerHTML=h
+$('copy').classList.remove('show');void $('copy').offsetWidth;$('copy').classList.add('show')
+if($('open'))$('open').onclick=()=>go(s+1)
+if($('work'))$('work').onclick=()=>go(1)
+if($('labels')){
+let run=()=>{let n=+$('labels').value,l=n*.8,h=l+100-n;$('count').textContent=n;$('score').textContent=l+'% – '+h+'%';$('band').style.marginLeft=l+'%';$('band').style.width=h-l+'%';$('decision').textContent='85% target '+(h<85?'out of reach':'still possible')}
+$('labels').oninput=run;run()
+}}
+data.forEach((m,i)=>{
+let b=document.createElement('button');b.style.setProperty('--c',m[1]);b.innerHTML=m[0]+' ↗<span>'+m[2]+'</span>'
+b.onclick=()=>{let box=b.getBoundingClientRect();entry=[box.left,box.top+box.height/2];id=i;go(2)}
+$('menu').appendChild(b)
+})
+$('home').onclick=()=>{pos=0;spin=0;go(0);opening=paused?1:0}
+$('back').onclick=()=>go(Math.ceil(pos)-1)
+$('next').onclick=()=>{if(Math.abs(pos-goal)>.001){pos=goal;update();draw()}else go(pos>=5?0:Math.floor(pos)+1)}
+$('scrub').oninput=e=>{opening=1;pos=goal=Number(e.target.value)/1000;update();draw()}
+function pauseLabel(){$('pause').textContent=paused?'Play':'Pause';$('fps').textContent=paused?'Paused':''}
+$('pause').onclick=()=>{paused=!paused;pauseLabel();last=base=seen=0}
+c.onpointerdown=e=>{drag=[e.clientX,e.clientX];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(drag){spin+=(e.clientX-drag[0])*.006;drag[0]=e.clientX;draw()}}
+c.onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag[1])<5&&pos===0)go(1);drag=null}
+c.onpointercancel=()=>drag=null
+addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='Escape'||e.key==='ArrowLeft')$('back').click();if(e.key==='ArrowRight')$('next').click()})
+addEventListener('resize',()=>{resize();draw()})
+document.addEventListener('visibilitychange',()=>{last=base=seen=0})
+function loop(now){
+if(!paused&&!document.hidden){
+let dt=last?Math.min(.07,(now-last)/1000):0;last=now;t+=dt;opening=cl(opening+dt/1.65)
+if(pos!==goal){
+let dir=Math.sign(goal-pos),d=Math.max(0,Math.min(4,dir>0?Math.floor(pos):Math.ceil(pos)-1))
+pos+=dir*Math.min(Math.abs(goal-pos),dt*Number($('speed').value)/([1.2,2.6,2.9,2.8,3.1][d]*(dir<0?.78:1)))
+if(Math.abs(pos-goal)<.00001)pos=goal
+update()
+}
+draw()
+if(!base)base=now;seen++
+if(now-base>1500){let fps=Math.round(seen*1000/(now-base));$('fps').textContent=fps+' FPS';if(fps<40&&dpr>.8){dpr=Math.max(.8,dpr*.82);mode='low';rescale()}base=now;seen=0}
+}
+requestAnimationFrame(loop)
+}
+resize();pauseLabel();update()
+if(g){knot=weave();draw();requestAnimationFrame(loop)}
+else{paused=true;pauseLabel();$('pause').disabled=true}
+})()
+</script></body></html>
