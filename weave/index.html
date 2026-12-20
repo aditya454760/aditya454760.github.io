@@ -4,9 +4,9 @@
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleX(0)}}
 @media(max-width:760px){main{padding:0 4vw}nav,footer{min-height:56px;gap:6px}button,a,select{padding:10px 12px;font-size:11px}section{display:block;padding:36svh 2vw 22px}article,aside{width:100%}aside{grid-template-columns:1fr 1fr;gap:7px;margin-top:15px}aside button{padding:12px;font-size:12px}aside button span{font-size:10px}h1{font-size:14vw;margin:12px 0}h1 br{display:none}h3,p{margin:10px 0}p{font-size:14px}.row{margin-top:16px;gap:8px}small,output{font-size:10px}#fps{display:none}footer{position:sticky;bottom:0;background:#080911ee}#trail{bottom:21%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+.choices{display:grid;gap:12px}.choices button{text-align:left;padding:18px;border-radius:14px;border-left:3px solid var(--c);font-size:17px}.choices span{display:block;margin-top:7px;font:14px/1.45 Arial;color:#ccd2df}aside{align-self:center}aside button[aria-pressed=true]{color:var(--c);border-color:var(--c)}.contacts a{overflow-wrap:anywhere;max-width:100%}@media(max-width:760px){nav a{display:none}#stage:has(aside:not([hidden])){display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding-top:32svh}aside{margin:0}aside button{min-width:0}nav button{padding:9px}} </style></head>
 <body><canvas id="scene" aria-label="Animated woven trefoil. Drag to turn, or select Explore the weave."></canvas>
-<main><nav><strong>AN<b>.</b></strong><button id="home">Home</button><button id="back">← Back</button><a href="mailto:aditya454760@gmail.com">Contact ↗</a></nav>
+<main><nav><strong>AN<b>.</b></strong><button id="directory">Portfolio</button><button id="home">Home</button><button id="back">← Back</button><a href="mailto:aditya454760@gmail.com">Contact ↗</a></nav>
 <section id="stage"><article id="copy"></article><aside id="menu"></aside></section><div id="trail" hidden></div>
 <footer><output id="where"></output><input type="range" aria-label="Journey timeline" id="scrub" min="0" max="5000" value="0"><span id="fps"></span><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="pause">Pause</button><button id="next">Explore ↓</button></footer></main>
 <script>
@@ -17,7 +17,9 @@ const data=[
 ['qmlarena','#c299ff','Quantum machine learning','Do quantum classifiers outperform strong classical alternatives?','I built a Python benchmark with PennyLane, Qiskit Aer and scikit-learn. Four quantum classifiers and three tuned classical models use identical data splits.','I repeated each comparison across four datasets and five seeds. Simulated noise and a no-entanglement control help separate different sources of variation.','140 evaluations','The best quantum models scored between 3.0 percentage points below and 0.3 above the strongest classical alternatives.','I found no consistent quantum advantage. The range crosses zero, so the choice of dataset matters when interpreting a win.','https://github.com/aditya454760/qmlarena',['4 quantum classifiers','3 classical baselines','Identical data splits','Noise controls','4 datasets','5 seeds','7 × 4 × 5 runs','−3.0 to +0.3 pp']],
 ['ShiftLab Monitor','#64edbf','Machine learning reliability','Can a classifier still meet its target before all the labels arrive?','I built a browser app, a Node.js command-line tool and a JavaScript library that audit predictions locally.','Count confirmed correct predictions and divide by the full batch size for the lower bound. For the upper bound, also count every pending prediction as correct.','1,008,259 predictions','I tested the implementation on a replay with deliberately withheld labels. Try a smaller example below.','An accuracy target can be decided before the last label arrives. The tool also exports group metrics, JSON reports and samples for review.','https://github.com/aditya454760/shiftlab-monitor',['Labels arrive late','Local CSV analysis','C confirmed correct','U unresolved','Lower bound · C / N','Upper · (C + U) / N','1,008,259 predictions','Reproducible reports']],
 ['Decoy-state QKD','#ff9463','First-author manuscript · 2026','How Much Key Do Attack Monitors Protect?','A Calibrated Simulation Study of Window-Statistic Detectors for Decoy-State QKD under Drift and Adaptive Blinding','I checked simulation outputs against published results from three communication systems. The study compared monitors under a shared 1% false-alarm target.','66 settings','Accounting for extra variation in photon counts reduced observed false alarms from 3.3% to 1.3–1.5%.','The adjustment brought the observed rate closer to the target. A. Narayan and Y. Sahu · Ready for submission.','',['Photon-count simulation','3 reference systems','Shared evaluation','1% false-alarm target','66 settings','3.3% before adjustment','1.3–1.5% after adjustment','Ready for submission']],
-['Entanglement QKD','#77caff','First-author manuscript · 2026','Physics-Grounded Multi-Metric Attack Monitoring for 100 km Entanglement-Based QKD','Fair Baselines, Operating Points and Arrival-Time Statistics','I compared a class-weighted support vector machine with gradient boosting and a compact convolutional network using simulated observations.','10,000 held-out windows','The support vector machine achieved 80.1% balanced accuracy at a 2.9% false-abort rate.','The alternatives performed comparably. A. Narayan, R. Mahabodhi, Y. Sahu, S. Jain and R. K. Pateriya · Revised manuscript.','https://doi.org/10.21203/rs.3.rs-10789136/v1',['100 km simulated link','Arrival-time statistics','3 model families','Held-out evaluation','10,000 windows','80.1% balanced accuracy','2.9% false-abort rate','Revised manuscript']]
+['Entanglement QKD','#77caff','First-author manuscript · 2026','Physics-Grounded Multi-Metric Attack Monitoring for 100 km Entanglement-Based QKD','Fair Baselines, Operating Points and Arrival-Time Statistics','I compared a class-weighted support vector machine with gradient boosting and a compact convolutional network using simulated observations.','10,000 held-out windows','The support vector machine achieved 80.1% balanced accuracy at a 2.9% false-abort rate.','The alternatives performed comparably. A. Narayan, R. Mahabodhi, Y. Sahu, S. Jain and R. K. Pateriya · Revised manuscript.','https://doi.org/10.21203/rs.3.rs-10789136/v1',['100 km simulated link','Arrival-time statistics','3 model families','Held-out evaluation','10,000 windows','80.1% balanced accuracy','2.9% false-abort rate','Revised manuscript']],
+["Skills","#64edbf","Tools I use","I work across machine learning, quantum simulation and software engineering. Choose a project below to see how the tools fit together.","I use Python, NumPy and SciPy for numerical experiments, scikit-learn for classical baselines and PyTorch for neural models.","Quantum computing","In qmlarena, I use PennyLane and Qiskit Aer to compare quantum circuits with classical models on the same data splits.","I use JavaScript and Node.js to turn model evaluation into local tools. ShiftLab runs in a browser, from the command line or as a library.","",["Python & JavaScript","From experiments to tools","NumPy · SciPy","scikit-learn · PyTorch","PennyLane","Qiskit Aer","JavaScript · Node.js","Browser · CLI · Library"]],
+["About me","#77caff","Aditya Narayan","I’m a computer science undergraduate at IIIT Bhopal, graduating in May 2027. I build ML monitoring tools and study quantum communication.","What happens when the data changes or feedback arrives late? That question led me to study how much we can say about a model before every label arrives.","Research interests","I study how to compare models fairly. In quantum communication simulations, I look at how often a monitor raises a false alarm under changing conditions.","Reach me by email or connect on LinkedIn to discuss a project, a research question or a collaboration.","",["IIIT Bhopal","Computer science · May 2027","Changing data","Delayed feedback","Quantum communication","Fair comparisons","Get in touch","Aditya Narayan"]]
 ]
 let W,H,S,mobile,dpr,t=0,last=0,pos=0,goal=0,id=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,spin=0,drag=null,key='',seen=0,base=0,mode='full',knot,opening=paused?1:0
 const hue=()=>data[id][1],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
@@ -69,7 +71,7 @@ let end=mobile?H*.37:H*.74
 for(let j=0;j<4;j++){
 let tx=mobile?W*(.16+.22*j):W*.895,ty=mobile?end:H*(.29+j*.141)
 if(!mobile){let btn=$('menu').children[j];if(btn&&!$('menu').hidden){let box=btn.getBoundingClientRect();tx=box.left;ty=box.top+box.height*.5}}
-let col=hue();col=data[j][1]
+let col=hue();col=branches[j][2]
 for(let k=0;k<10;k++){
 let ps=[]
 for(let i=0;i<=48;i++){let v=i/48*u,ang=v*27+k*2.4+t*.5,off=Math.sqrt(k)*2
@@ -164,8 +166,18 @@ else{shade.addColorStop(0,'#05070cf0');shade.addColorStop(.32,'#05070cd9');shade
 g.fillStyle=shade;g.globalAlpha=1-v*.65;g.fillRect(0,0,W,H);g.globalAlpha=1
 }
 
-let entry=null
+let entry=null,group=-1
+const branches=[['Projects','ShiftLab Monitor · qmlarena','#c299ff'],['Research','Two first-author manuscripts','#ff9463'],['Skills','ML · Quantum · Software','#64edbf'],['About & contact','Education · Email · LinkedIn','#77caff']]
+const contact='<div class="row contacts"><a href="mailto:aditya454760@gmail.com">aditya454760@gmail.com ↗</a><a href="https://www.linkedin.com/in/aditya-narayan-910a5a292" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/aditya454760" target="_blank" rel="noopener">GitHub ↗</a></div>'
+function choose(i,b){
+ let box=b.getBoundingClientRect()
+ entry=[box.left,box.top+box.height/2];id=i;group=-1;go(2)
+}
+function portfolio(){group=-1;key='';go(1)}
+function back(){if(goal===1&&group>=0)portfolio();else go(Math.ceil(pos)-1)}
 function go(n){
+if(n!==1)group=-1
+if(mobile)window.scrollTo(0,0)
 goal=Math.max(0,Math.min(5,n));opening=1
 if(paused||!g)pos=goal
 update();draw()
@@ -173,25 +185,37 @@ update();draw()
 function update(){
 let d=Math.min(4,Math.floor(pos)),q=pos-d,s=Math.round(pos),travel=q>.055&&q<.945,ix=2*(d-1)+(q>.5?1:0),m=data[id]
 $('scrub').value=Math.round(pos*1000)
-let k=travel?'f'+d+':'+ix:s+':'+id
+let k=travel?'f'+d+':'+ix:s+':'+id+':'+group+':'+(pos===goal)
 if(k===key)return
 key=k
-$('where').textContent=s===0?'Aditya Narayan':s===1?'Selected work':m[0]+' / '+(s-1)+' of 4'
-$('back').disabled=pos===0
-$('next').textContent=travel?'Skip ↗':['Explore ↓','Continue ↗','Method ↗','Evidence ↗','Findings ↗','Replay ↻'][s]
+$('where').textContent=s===0?'Aditya Narayan':s===1?'Portfolio':m[0]+' / '+(s-1)+' of 4'
+$('back').disabled=s===0&&!travel
+$('next').textContent=(travel||Math.abs(pos-goal)>.055)?'Skip ↗':['Explore ↓',group<0?'Projects ↗':group===0?'ShiftLab ↗':'Decoy-state ↗',...(id>=4?['Next ↗','Next ↗','Next ↗']:['Method ↗','Evidence ↗','Findings ↗']),'Home ↻'][s]
 $('stage').classList.toggle('flying',travel)
 $('trail').hidden=!travel
 document.body.style.setProperty('--ink',d===0?'#ffb574':m[1])
 if(travel){
-$('trail').innerHTML=d===0?'<small>Aditya Narayan</small><h2>Research & software</h2>': '<small>'+m[0]+'</small><h2>'+m[9][ix]+'</h2><p>'+[m[3],m[4],m[6],m[7]][d-1]+'</p>'
+$('trail').innerHTML=d===0?'<small>Aditya Narayan</small><h2>Projects · Research · Skills · About</h2>': '<small>'+m[0]+'</small><h2>'+m[9][ix]+'</h2><p>'+[m[3],m[4],m[6],m[7]][d-1]+'</p>'
 return
 }
 $('menu').hidden=s!==1
 let h=''
-if(s===0)h='<small>Research & engineering</small><h1>Aditya <br>Narayan<b>.</b></h1><h3>Machine Learning <b>×</b> Quantum Computing</h3><p>I build tools to evaluate machine learning models and study quantum communication.</p><div class=row><button id="open" class="primary">Explore the weave　↗</button><a href="https://github.com/aditya454760">GitHub ↗</a></div>'
-else if(s===1)h='<small>02 projects　/　02 manuscripts</small><h2>Choose a<br>thread<b>.</b></h2><p>Follow a question from the first experiment to the results.</p>'
+if(s===0)h='<small>Engineering portfolio</small><h1>Aditya <br>Narayan<b>.</b></h1><h3>Machine Learning <b>×</b> Quantum Computing</h3><p>I build tools to evaluate machine learning models and study quantum communication.</p><div class=row><button id="open" class="primary">Explore portfolio　↗</button><a href="https://github.com/aditya454760">GitHub ↗</a></div>'
+else if(s===1){
+ $('menu').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
+ h=group<0?'<small>Portfolio</small><h2>Choose a<br>thread<b>.</b></h2><p>Explore my projects, read my papers, or get to know me and the tools I use.</p>':
+ '<small>Portfolio / '+branches[group][0]+'</small><h2>'+branches[group][0]+'<b>.</b></h2><div class="choices">'+(group===0?[1,0]:[2,3]).map(i=>'<button data-item="'+i+'" style="--c:'+data[i][1]+'">'+data[i][0]+' ↗<span>'+data[i][3]+'</span></button>').join('')+'</div>'
+}
+else if(id>=4){
+ let titles=id===4?['Skills','Machine learning','Quantum computing','Software engineering']:['About me','What drives me','Research interests','Get in touch']
+ h='<small>'+m[2]+'</small><h2>'+titles[s-2]+'<b>.</b></h2><p>'+[m[3],m[4],m[6],m[7]][s-2]+'</p>'
+ if(id===5)h+=contact
+ else h+='<div class=row>'+[1,0].map(i=>'<button data-item="'+i+'">'+data[i][0]+' ↗</button>').join('')+'</div>'
+ h+='<div class=row>'+(s===5?'<button id=work class=primary>All threads ↗</button>':'<button id=open class=primary>'+titles[s-1]+' ↗</button>')+'</div>'
+}
 else {
 h='<small>'+m[2]+'</small><h2>'+[m[0],'The method',m[5],'Findings'][s-2]+'<b>.</b></h2><p>'+[m[3],m[4],m[6],m[7]][s-2]+'</p>'
+if(s===2&&id>=2)h+='<p>'+m[4]+'</p>'
 if(s===2)h+='<p>'+[ 'Python · PennyLane · Qiskit Aer · scikit-learn','JavaScript · Node.js · CSV · JSON','A. Narayan and Y. Sahu · Ready for submission','A. Narayan, R. Mahabodhi, Y. Sahu, S. Jain and R. K. Pateriya · Revised manuscript'][id]+'</p>'
 if(s===3)h+='<figure><figcaption>Experiment</figcaption><strong>'+['7 × 4 × 5','C / N ≤ accuracy ≤ (C + U) / N','3 reference systems','3 model families'][id]+'</strong>'+['Models × datasets × seeds','C correct · U unresolved · N total','Shared 1% false-alarm target','SVM · Gradient boosting · CNN'][id]+'</figure>'
 if(s===4)h+='<figure>'+[
@@ -199,24 +223,26 @@ if(s===4)h+='<figure>'+[
 '<figcaption>Example · 100 predictions · 80% correct among known labels</figcaption><strong id="score"></strong><i><em id="band"></em></i><label>Labels received <span id="count"></span><input id="labels" style="width:100%" type="range" min="0" max="100" step="5" value="70"></label><p id="decision"></p>',
 '<figcaption>False alarms · 0–4% scale</figcaption><p>Before · 3.3%</p><i><em style="width:82.5%"></em></i>After · 1.3–1.5%<i><em style="width:37.5%"></em></i>',
 '<figcaption>Held-out evaluation · 0–100%</figcaption><p>Balanced accuracy · 80.1%</p><i><em style="width:80.1%"></em></i>False-abort rate · 2.9%<i><em style="width:2.9%"></em></i>'][id]+'</figure>'
-h+='<div class=row>'+(s<5?'<button class=primary id="open">'+['Explore method','View evidence','Read findings'][s-2]+' ↗</button>':'<button class=primary id="work">All work ↗</button>')+(m[8]?'<a target="_blank" rel="noopener" href="'+m[8]+'">'+(id===3?'Earlier preprint':'GitHub')+' ↗</a>':'')+'</div>'
+h+='<div class=row>'+(s<5?'<button class=primary id="open">'+['Explore method','View evidence','Read findings'][s-2]+' ↗</button>':'<button class=primary id="work">All threads ↗</button>')+(m[8]?'<a target="_blank" rel="noopener" href="'+m[8]+'">'+(id===3?'Earlier preprint':'GitHub')+' ↗</a>':'')+'</div>'
 }
 $('copy').innerHTML=h
 $('copy').classList.remove('show');void $('copy').offsetWidth;$('copy').classList.add('show')
+$('copy').querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>choose(+b.dataset.item,b))
 if($('open'))$('open').onclick=()=>go(s+1)
 if($('work'))$('work').onclick=()=>go(1)
 if($('labels')){
 let run=()=>{let n=+$('labels').value,l=n*.8,h=l+100-n;$('count').textContent=n;$('score').textContent=l+'% – '+h+'%';$('band').style.marginLeft=l+'%';$('band').style.width=h-l+'%';$('decision').textContent='85% target '+(h<85?'out of reach':'still possible')}
 $('labels').oninput=run;run()
 }}
-data.forEach((m,i)=>{
-let b=document.createElement('button');b.style.setProperty('--c',m[1]);b.innerHTML=m[0]+' ↗<span>'+m[2]+'</span>'
-b.onclick=()=>{let box=b.getBoundingClientRect();entry=[box.left,box.top+box.height/2];id=i;go(2)}
-$('menu').appendChild(b)
+branches.forEach(([name,desc,color],i)=>{
+ let b=document.createElement('button');b.style.setProperty('--c',color);b.innerHTML=name+' ↗<span>'+desc+'</span>'
+ b.onclick=()=>{if(i>=2)return choose(i+2,b);group=group===i?-1:i;update();draw()}
+ $('menu').appendChild(b)
 })
-$('home').onclick=()=>{pos=0;spin=0;go(0);opening=paused?1:0}
-$('back').onclick=()=>go(Math.ceil(pos)-1)
-$('next').onclick=()=>{if(Math.abs(pos-goal)>.001){pos=goal;update();draw()}else go(pos>=5?0:Math.floor(pos)+1)}
+$('directory').onclick=portfolio
+$('home').onclick=()=>{group=-1;pos=0;spin=0;go(0);opening=paused?1:0}
+$('back').onclick=back
+$('next').onclick=()=>{if(Math.abs(pos-goal)>.001){pos=goal;key='';update();draw()}else if(pos===1){if(group<0)$('menu').firstElementChild.click();else $('copy').querySelector('button').click()}else go(pos>=5?0:Math.floor(pos)+1)}
 $('scrub').oninput=e=>{opening=1;pos=goal=Number(e.target.value)/1000;update();draw()}
 function pauseLabel(){$('pause').textContent=paused?'Play':'Pause';$('fps').textContent=paused?'Paused':''}
 $('pause').onclick=()=>{paused=!paused;pauseLabel();last=base=seen=0}
