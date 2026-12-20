@@ -4,8 +4,8 @@
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleX(0)}}
 @media(max-width:760px){main{padding:0 4vw}nav,footer{min-height:56px;gap:6px}button,a,select{padding:10px 12px;font-size:11px}section{display:block;padding:36svh 2vw 22px}article,aside{width:100%}aside{grid-template-columns:1fr 1fr;gap:7px;margin-top:15px}aside button{padding:12px;font-size:12px}aside button span{font-size:10px}h1{font-size:14vw;margin:12px 0}h1 br{display:none}h3,p{margin:10px 0}p{font-size:14px}.row{margin-top:16px;gap:8px}small,output{font-size:10px}#fps{display:none}footer{position:sticky;bottom:0;background:#080911ee}#trail{bottom:21%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.choices{display:grid;gap:12px}.choices button{text-align:left;padding:18px;border-radius:14px;border-left:3px solid var(--c);font-size:17px}.choices span{display:block;margin-top:7px;font:14px/1.45 Arial;color:#ccd2df}aside{align-self:center}aside button[aria-pressed=true]{color:var(--c);border-color:var(--c)}.contacts a{overflow-wrap:anywhere;max-width:100%}@media(max-width:760px){nav a{display:none}#stage:has(aside:not([hidden])){display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding-top:32svh}aside{margin:0}aside button{min-width:0}nav button{padding:9px}} </style></head>
-<body><canvas id="scene" aria-label="Animated woven trefoil. Drag to turn, or select Explore the weave."></canvas>
+.choices{display:grid;gap:12px}.choices button{text-align:left;padding:18px;border-radius:14px;border-left:3px solid var(--c);font-size:17px}.choices span{display:block;margin-top:7px;font:14px/1.45 Arial;color:#ccd2df}aside{align-self:center}aside button[aria-pressed=true]{color:var(--c);border-color:var(--c)}.contacts a{overflow-wrap:anywhere;max-width:100%}@media(max-width:760px){nav a{display:none}#stage:has(aside:not([hidden])){display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding-top:32svh}aside{margin:0}aside button{min-width:0}nav button{padding:9px}} aside{width:27%}.choices{gap:7px}.choices button{padding:12px 16px}.choices span{margin-top:4px;font-size:13px}@media(max-width:760px){aside{width:100%}#stage:has(aside:not([hidden])){padding-top:31svh}aside button{padding:10px 8px;overflow-wrap:anywhere}aside button span{line-height:1.35}#stage:has(.choices) aside{grid-template-columns:1fr 1fr}#stage:has(.choices) aside span{display:none}} </style></head>
+<body><canvas id="scene" aria-label="Animated woven trefoil. Drag to turn, or choose a field."></canvas>
 <main><nav><strong>AN<b>.</b></strong><button id="directory">Portfolio</button><button id="home">Home</button><button id="back">← Back</button><a href="mailto:aditya454760@gmail.com">Contact ↗</a></nav>
 <section id="stage"><article id="copy"></article><aside id="menu"></aside></section><div id="trail" hidden></div>
 <footer><output id="where"></output><input type="range" aria-label="Journey timeline" id="scrub" min="0" max="5000" value="0"><span id="fps"></span><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="pause">Pause</button><button id="next">Explore ↓</button></footer></main>
@@ -21,7 +21,7 @@ const data=[
 ["Skills","#64edbf","Tools I use","I work across machine learning, quantum simulation and software engineering. Choose a project below to see how the tools fit together.","I use Python, NumPy and SciPy for numerical experiments, scikit-learn for classical baselines and PyTorch for neural models.","Quantum computing","In qmlarena, I use PennyLane and Qiskit Aer to compare quantum circuits with classical models on the same data splits.","I use JavaScript and Node.js to turn model evaluation into local tools. ShiftLab runs in a browser, from the command line or as a library.","",["Python & JavaScript","From experiments to tools","NumPy · SciPy","scikit-learn · PyTorch","PennyLane","Qiskit Aer","JavaScript · Node.js","Browser · CLI · Library"]],
 ["About me","#77caff","Aditya Narayan","I’m a computer science undergraduate at IIIT Bhopal, graduating in May 2027. I build ML monitoring tools and study quantum communication.","What happens when the data changes or feedback arrives late? That question led me to study how much we can say about a model before every label arrives.","Research interests","I study how to compare models fairly. In quantum communication simulations, I look at how often a monitor raises a false alarm under changing conditions.","Reach me by email or connect on LinkedIn to discuss a project, a research question or a collaboration.","",["IIIT Bhopal","Computer science · May 2027","Changing data","Delayed feedback","Quantum communication","Fair comparisons","Get in touch","Aditya Narayan"]]
 ]
-let W,H,S,mobile,dpr,t=0,last=0,pos=0,goal=0,id=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,spin=0,drag=null,key='',seen=0,base=0,mode='full',knot,opening=paused?1:0
+let W,H,S,mobile,dpr,t=0,last=0,pos=1,goal=1,id=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,spin=0,drag=null,key='',seen=0,base=0,mode='full',knot,opening=paused?1:0
 const hue=()=>data[id][1],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
 function resize(){
 W=innerWidth;H=innerHeight;mobile=W<=760;S=Math.min(W,H);dpr=Math.min(devicePixelRatio,1.65,Math.sqrt(2100000/(W*H)));rescale()
@@ -167,14 +167,20 @@ g.fillStyle=shade;g.globalAlpha=1-v*.65;g.fillRect(0,0,W,H);g.globalAlpha=1
 }
 
 let entry=null,group=-1
-const branches=[['Projects','ShiftLab Monitor · qmlarena','#c299ff'],['Research','Two first-author manuscripts','#ff9463'],['Skills','ML · Quantum · Software','#64edbf'],['About & contact','Education · Email · LinkedIn','#77caff']]
+const branches=[
+['Machine Learning','Model monitoring · Classifier benchmarks','#64edbf',[1,0,4]],
+['Quantum Computing','Quantum ML · Two QKD papers','#c299ff',[0,2,3,4]],
+['Software Engineering','Browser apps · CLI · Libraries','#ff9463',[1,4]],
+['About & Contact','Education · Skills · Get in touch','#77caff',[5,4]]]
+const blurbs=['Project · Comparing quantum and classical classifiers','Project · Monitoring accuracy with delayed labels','Paper · How Much Key Do Attack Monitors Protect?','Paper · Monitoring a 100 km quantum link','Skills · Python, quantum simulation and JavaScript','Profile · Email, GitHub and LinkedIn']
+let origin=-1
 const contact='<div class="row contacts"><a href="mailto:aditya454760@gmail.com">aditya454760@gmail.com ↗</a><a href="https://www.linkedin.com/in/aditya-narayan-910a5a292" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/aditya454760" target="_blank" rel="noopener">GitHub ↗</a></div>'
 function choose(i,b){
  let box=b.getBoundingClientRect()
- entry=[box.left,box.top+box.height/2];id=i;group=-1;go(2)
+ entry=[box.left,box.top+box.height/2];if(group>=0)origin=group;id=i;group=-1;go(2)
 }
-function portfolio(){group=-1;key='';go(1)}
-function back(){if(goal===1&&group>=0)portfolio();else go(Math.ceil(pos)-1)}
+function portfolio(){origin=group=-1;key='';go(1)}
+function back(){if(goal===1&&group>=0)portfolio();else if(goal===2&&origin>=0){group=origin;go(1)}else go(Math.ceil(pos)-1)}
 function go(n){
 if(n!==1)group=-1
 if(mobile)window.scrollTo(0,0)
@@ -190,12 +196,12 @@ if(k===key)return
 key=k
 $('where').textContent=s===0?'Aditya Narayan':s===1?'Portfolio':m[0]+' / '+(s-1)+' of 4'
 $('back').disabled=s===0&&!travel
-$('next').textContent=(travel||Math.abs(pos-goal)>.055)?'Skip ↗':['Explore ↓',group<0?'Projects ↗':group===0?'ShiftLab ↗':'Decoy-state ↗',...(id>=4?['Next ↗','Next ↗','Next ↗']:['Method ↗','Evidence ↗','Findings ↗']),'Home ↻'][s]
+$('next').textContent=(travel||Math.abs(pos-goal)>.055)?'Skip ↗':['Explore ↓',group<0?'Machine Learning ↗':data[branches[group][3][0]][0]+' ↗',...(id>=4?['Next ↗','Next ↗','Next ↗']:['Method ↗','Evidence ↗','Findings ↗']),'Home ↻'][s]
 $('stage').classList.toggle('flying',travel)
 $('trail').hidden=!travel
 document.body.style.setProperty('--ink',d===0?'#ffb574':m[1])
 if(travel){
-$('trail').innerHTML=d===0?'<small>Aditya Narayan</small><h2>Projects · Research · Skills · About</h2>': '<small>'+m[0]+'</small><h2>'+m[9][ix]+'</h2><p>'+[m[3],m[4],m[6],m[7]][d-1]+'</p>'
+$('trail').innerHTML=d===0?'<small>Aditya Narayan</small><h2>Machine Learning · Quantum Computing · Software</h2>': '<small>'+m[0]+'</small><h2>'+m[9][ix]+'</h2><p>'+[m[3],m[4],m[6],m[7]][d-1]+'</p>'
 return
 }
 $('menu').hidden=s!==1
@@ -203,8 +209,8 @@ let h=''
 if(s===0)h='<small>Engineering portfolio</small><h1>Aditya <br>Narayan<b>.</b></h1><h3>Machine Learning <b>×</b> Quantum Computing</h3><p>I build tools to evaluate machine learning models and study quantum communication.</p><div class=row><button id="open" class="primary">Explore portfolio　↗</button><a href="https://github.com/aditya454760">GitHub ↗</a></div>'
 else if(s===1){
  $('menu').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
- h=group<0?'<small>Portfolio</small><h2>Choose a<br>thread<b>.</b></h2><p>Explore my projects, read my papers, or get to know me and the tools I use.</p>':
- '<small>Portfolio / '+branches[group][0]+'</small><h2>'+branches[group][0]+'<b>.</b></h2><div class="choices">'+(group===0?[1,0]:[2,3]).map(i=>'<button data-item="'+i+'" style="--c:'+data[i][1]+'">'+data[i][0]+' ↗<span>'+data[i][3]+'</span></button>').join('')+'</div>'
+ h=group<0?'<small>Explore by field</small><h2>Aditya <br>Narayan<b>.</b></h2><p>Choose a field to explore my projects, papers and skills.</p>':
+ '<small>Portfolio / '+branches[group][0]+'</small><h2>'+branches[group][0]+'<b>.</b></h2><div class="choices">'+branches[group][3].map(i=>'<button data-item="'+i+'" style="--c:'+data[i][1]+'">'+data[i][0]+' ↗<span>'+blurbs[i]+'</span></button>').join('')+'</div>'
 }
 else if(id>=4){
  let titles=id===4?['Skills','Machine learning','Quantum computing','Software engineering']:['About me','What drives me','Research interests','Get in touch']
@@ -229,18 +235,18 @@ $('copy').innerHTML=h
 $('copy').classList.remove('show');void $('copy').offsetWidth;$('copy').classList.add('show')
 $('copy').querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>choose(+b.dataset.item,b))
 if($('open'))$('open').onclick=()=>go(s+1)
-if($('work'))$('work').onclick=()=>go(1)
+if($('work'))$('work').onclick=portfolio
 if($('labels')){
 let run=()=>{let n=+$('labels').value,l=n*.8,h=l+100-n;$('count').textContent=n;$('score').textContent=l+'% – '+h+'%';$('band').style.marginLeft=l+'%';$('band').style.width=h-l+'%';$('decision').textContent='85% target '+(h<85?'out of reach':'still possible')}
 $('labels').oninput=run;run()
 }}
 branches.forEach(([name,desc,color],i)=>{
  let b=document.createElement('button');b.style.setProperty('--c',color);b.innerHTML=name+' ↗<span>'+desc+'</span>'
- b.onclick=()=>{if(i>=2)return choose(i+2,b);group=group===i?-1:i;update();draw()}
+ b.onclick=()=>{group=group===i?-1:i;update();draw();if(mobile&&group>=0)$('copy').scrollIntoView({block:'nearest'})}
  $('menu').appendChild(b)
 })
 $('directory').onclick=portfolio
-$('home').onclick=()=>{group=-1;pos=0;spin=0;go(0);opening=paused?1:0}
+$('home').onclick=()=>{origin=group=-1;pos=0;spin=0;go(0);opening=paused?1:0}
 $('back').onclick=back
 $('next').onclick=()=>{if(Math.abs(pos-goal)>.001){pos=goal;key='';update();draw()}else if(pos===1){if(group<0)$('menu').firstElementChild.click();else $('copy').querySelector('button').click()}else go(pos>=5?0:Math.floor(pos)+1)}
 $('scrub').oninput=e=>{opening=1;pos=goal=Number(e.target.value)/1000;update();draw()}
